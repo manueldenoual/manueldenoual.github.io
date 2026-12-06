@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>Manuel Denoual – Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    a[x-apple-data-detectors], *[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+
+    :root {
+      --black:  #000000;
+      --ink:    #1F1F1F;
+      --char:   #2D2D2D;
+      --grey-d: #4D4D4D;
+      --grey:   #767676;
+      --line:   #D8D8D8;
+      --hair:   #E6E6E6;
+      --paper:  #F5F5F5;
+      --white:  #FFFFFF;
+      --display: 'Cormorant Garamond', 'Saol Display', Garamond, 'Times New Roman', serif;
+      --serif:   'EB Garamond', 'Monotype Garamond', Garamond, Georgia, serif;
+      --sans:    'Neue Helvetica', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--serif);
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      font-size: 18px;
+      letter-spacing: .2px;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 72px 24px 56px;
+    }
+    header h1 {
+      font-family: var(--display);
+      font-weight: 300;
+      font-size: clamp(34px, 6vw, 64px);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .tagline {
+      margin-top: 22px;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0;
+      font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: .32em; text-transform: uppercase;
+      color: rgba(255,255,255,.82);
+    }
+    .tagline span + span::before { content: ''; display: inline-block; width: 1px; height: 11px; margin: 0 18px; background: rgba(255,255,255,.45); vertical-align: -1px; }
+    .contact { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; }
+    .contact a {
+      font-family: var(--sans); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--white); text-decoration: none;
+      padding: 9px 18px; border: 1px solid rgba(255,255,255,.4);
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .contact a:hover, .contact a:focus-visible { background: var(--white); color: var(--black); border-color: var(--white); outline: none; }
+
+    /* LAYOUT */
+    main { max-width: 940px; margin: 0 auto; padding: 8px 24px 96px; }
+    section { padding-top: 64px; }
+    h2.section-label {
+      display: flex; align-items: center; gap: 22px;
+      font-family: var(--sans); font-weight: 300; font-size: 20px;
+      letter-spacing: .24em; text-transform: uppercase; color: var(--black);
+      margin-bottom: 32px;
+    }
+    h2.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+    /* OVERVIEW */
+    .overview p { font-size: 19.5px; line-height: 1.75; max-width: 86ch; color: var(--ink); }
+    .overview p + p { margin-top: 14px; }
+
+    /* EXPERIENCE */
+    .job {
+      display: grid; grid-template-columns: 190px 1fr; gap: 0 34px;
+      padding: 34px 0; border-bottom: 1px solid var(--line);
+    }
+    .job:first-of-type { padding-top: 4px; }
+    .job:last-of-type { border-bottom: none; }
+    .job-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 5px; }
+    .chip {
+      display: inline-block; font-family: var(--sans); font-size: 10.5px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--grey-d); border: 1px solid var(--line);
+      padding: 5px 11px; white-space: nowrap;
+    }
+    .job-company {
+      font-family: var(--sans); font-weight: 700; font-size: 12px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--black); line-height: 1.5;
+    }
+    .job-role { font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1.25; color: var(--black); letter-spacing: .2px; }
+    .job-desc { margin-top: 5px; font-size: 16.5px; font-style: italic; color: var(--grey); }
+    .label {
+      margin: 16px 0 5px; font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: .24em;
+      text-transform: uppercase; color: var(--black);
+    }
+    .scope { font-size: 18px; margin-bottom: 8px; color: var(--ink); }
+    .job ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .job li { position: relative; padding-left: 22px; font-size: 18px; line-height: 1.55; color: var(--ink); }
+    .job li::before { content: ''; position: absolute; left: 0; top: .82em; width: 10px; height: 1px; background: var(--black); }
+
+    /* EARLY CAREER */
+    .early { padding-top: 34px; }
+    .early-label { font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--black); margin-bottom: 14px; }
+    .early-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .early-row { background: var(--white); display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; }
+    .early-company { font-family: var(--sans); font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .early-role { font-size: 16.5px; color: var(--grey-d); }
+    .early-date { font-family: var(--sans); font-size: 10.5px; letter-spacing: .12em; color: var(--grey); white-space: nowrap; }
+
+    /* CARDS */
+    .cards { display: grid; gap: 14px; }
+    .cert-grid { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+    .lang-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .card { background: var(--white); border: 1px solid var(--line); padding: 20px 24px; }
+    .edu-card { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .cert-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .card-title { font-family: var(--sans); font-weight: 700; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; line-height: 1.5; }
+    .card-sub { font-size: 17.5px; color: var(--grey-d); margin-top: 3px; line-height: 1.45; }
+    .side-card { background: var(--white); border: 1px solid var(--line); padding: 24px 26px; }
+    .side-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+    .side-role { font-size: 18px; color: var(--grey-d); margin-top: 3px; }
+    .side-role a { color: var(--black); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .side-role a:hover { text-decoration-color: var(--black); }
+    .side-desc { margin-top: 12px; font-size: 18px; line-height: 1.6; color: var(--ink); }
+
+    footer { height: 56px; background: var(--black); }
+
+    @media (max-width: 680px) {
+      body { font-size: 17.5px; }
+      header { padding: 52px 18px 40px; }
+      .tagline { letter-spacing: .22em; font-size: 10px; gap: 6px 18px; }
+      .tagline span + span::before { display: none; }
+      .contact a { letter-spacing: .1em; }
+      section { padding-top: 48px; }
+      h2.section-label { font-size: 17px; letter-spacing: .2em; }
+      .job { grid-template-columns: 1fr; gap: 10px; }
+      .job-meta { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+      .overview p { font-size: 18px; line-height: 1.6; }
+      .early-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; font-size: 12.5px; }
+      header { padding: 22px 16px; }
+      section { padding-top: 22px; }
+      .job { break-inside: avoid; padding: 14px 0; }
+      footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Manuel DENOUAL</h1>
+  <p class="tagline"><span>Digital Performance</span><span>Direct Revenue</span><span>Hospitality</span></p>
+  <nav class="contact" aria-label="Contact">
+    <a href="mailto:manuel.denoual@gmail.com">manuel.denoual@gmail.com</a>
+    <a href="tel:+6590610217">+65 9061 0217</a>
+    <a href="https://linkedin.com/in/mdenoual" target="_blank" rel="noopener">linkedin.com/in/mdenoual</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="overview">
+    <h2 class="section-label">Overview</h2>
+    <p>A hands-on digital performance leader with 18+ years of experience driving direct bookings and ecommerce revenue growth through end-to-end development of regional strategies and data-driven performance optimization.</p>
+    <p>Deep knowledge of tourism trends, built by working with hospitality groups and individual properties – Hilton, Accor, Club Med, Banyan Tree, Fairmont, Raffles Singapore, Wyndham Surabaya – as agency lead and in-house consultant.</p>
+    <p>Founder of a marketing consultancy supporting independent and boutique hotel brands market to the AI assistants travelers use to plan their stay, helping them get recommended and increase direct, non-commissionable bookings.</p>
+  </section>
+
+  <section>
+    <h2 class="section-label">Employment History</h2>
+    <article class="job">
+      <div class="job-meta">
+        <span class="chip">08/2026 – Present</span>
+        <span class="job-company">Precious Media</span>
+      </div>
+      <div class="job-body">
+        <h3 class="job-role">Fractional Performance and Intelligence Lead, Hilton, APAC</h3>
+        <p class="job-desc">Boutique content marketing and digital commerce agency, part of the MSQ Group.</p>
+        <p class="label">Scope</p>
+        <p class="scope">Consulting Hilton’s APACx Enterprise &amp; Brand Marketing team on strategic AI-led initiatives.</p>
+        <ul><li>Optimizing AI search discoverability across priority AI assistants through AEO and GEO.</li><li>Informing creative decisions with multi-segment synthetic audience research.</li><li>Evaluating AI-powered governance tools to enforce brand standards across all digital assets.</li><li>Developing playbooks to drive adoption of influencer marketing among property teams.</li></ul>
+        <p class="label">Key achievement</p>
+        <ul><li>Oversaw Hilton’s first regionally funded influencer program in APAC, featuring 6 creators.</li></ul>
+      </div>
+    </article>
+    <article class="job">
+      <div class="job-meta">
+        <span class="chip">03/2025 – 04/2026</span>
+        <span class="job-company">Hilton</span>
+      </div>
+      <div class="job-body">
+        <h3 class="job-role">Marketing Advisor, APAC</h3>
+        <p class="job-desc">Global hospitality group with a portfolio of world-class hotel brands in 120+ countries.</p>
+        <p class="label">Scope</p>
+        <p class="scope">Shaped the operating model and paid media framework for a new regional marketing program.</p>
+        <ul><li>Defined the commercial construct through first-party data analysis and suitability assessment.</li><li>Stress-tested investment scenarios against macroeconomic indicators, e.g. GDP and inflation.</li><li>Collaborated with corporate and property teams on go-to-market roadmap and program adoption.</li><li>Forecasted direct channel share and ancillary revenue gains for hotel owners over a 5-year period.</li></ul>
+        <p class="label">Key achievements</p>
+        <ul><li>Met project deadlines and fostered cross-functional collaboration using the Scrum framework.</li><li>Validated the program’s commercial viability, with revenue projected to exceed US$2B by 2030.</li><li>Delivered a fully costed business case across 200+ properties for Hilton’s senior leadership.</li></ul>
+      </div>
+    </article>
+    <article class="job">
+      <div class="job-meta">
+        <span class="chip">04/2023 – 10/2024</span>
+        <span class="job-company">Neil Patel Digital</span>
+      </div>
+      <div class="job-body">
+        <h3 class="job-role">Managing Director, Singapore</h3>
+        <p class="job-desc">Independent performance marketing agency offering services across paid and organic media.</p>
+        <p class="label">Scope</p>
+        <p class="scope">Launched the Singapore office and led the agency’s business performance.</p>
+        <ul><li>Owned the agency’s P&amp;L, setting growth priorities, key hires, and investment decisions.</li><li>Built customer acquisition pipeline, nurturing leads, pitching services, and closing deals.</li><li>Deployed multi-channel campaigns across paid search, paid social, metasearch, and display.</li><li>Optimized budget allocation and increased ROAS by leveraging media mix modeling.</li></ul>
+        <p class="label">Key achievements</p>
+        <ul><li>Scaled annual revenue to over S$400K through new business and client renewals.</li><li>Defined Wyndham’s SEO strategy, resulting in 200+ keywords ranking on page 1 of Google.</li><li>Built a 5-member activation team, setting client service and operations standards.</li></ul>
+      </div>
+    </article>
+    <article class="job">
+      <div class="job-meta">
+        <span class="chip">06/2019 – 03/2023</span>
+        <span class="job-company">X (fka Twitter)</span>
+      </div>
+      <div class="job-body">
+        <h3 class="job-role">Senior Client Partner, Southeast Asia</h3>
+        <p class="job-desc">Social media platform connecting people, creators, and brands through real-time conversations.</p>
+        <p class="label">Scope</p>
+        <p class="scope">Grew Twitter’s share of wallet in a portfolio of blue-chip advertisers.</p>
+        <ul><li>Established Twitter as a strategic partner among senior client and agency stakeholders.</li><li>Designed social media strategies that delivered against app download KPIs.</li><li>Evaluated platform impact via brand lift and attribution analysis to inform investment.</li><li>Conducted performance reviews, translating large datasets into actionable insights.</li></ul>
+        <p class="label">Key achievements</p>
+        <ul><li>Grew annual advertising revenue to over US$10M, consistently exceeding sales targets.</li><li>Negotiated multi-million-dollar annual commercial agreements and joint business plans.</li><li>Crafted innovative brand partnership activations, resulting in 4 published case studies.</li></ul>
+      </div>
+    </article>
+    <article class="job">
+      <div class="job-meta">
+        <span class="chip">10/2016 – 04/2019</span>
+        <span class="job-company">iProspect</span>
+      </div>
+      <div class="job-body">
+        <h3 class="job-role">Client Leadership Director, Accor &amp; Club Med, APAC</h3>
+        <p class="job-desc">Performance marketing agency, part of Dentsu Aegis Network, spanning media, content, and commerce.</p>
+        <p class="label">Scope</p>
+        <p class="scope">Accelerated revenue growth through omnichannel strategies and consultative client service.</p>
+        <ul><li>Designed integrated marketing strategies, leveraging Dentsu’s integrated capabilities.</li><li>Worked with iProspect local offices to adapt regional digital marketing strategies to local markets.</li><li>Advised on conversion optimization and A/B testing initiatives using UX and data visualization.</li><li>Championed automation adoption across bidding strategies, budget optimization, and reporting.</li></ul>
+        <p class="label">Key achievements</p>
+        <ul><li>Piloted Accor’s biddable media strategy in APAC, managing an annual budget of €6M+.</li><li>Built Club Med’s regional operations and technology center serving 5 APAC markets.</li></ul>
+      </div>
+    </article>
+    <article class="job">
+      <div class="job-meta">
+        <span class="chip">08/2015 – 09/2016</span>
+        <span class="job-company">Resolution Media</span>
+      </div>
+      <div class="job-body">
+        <h3 class="job-role">Performance Marketing Director, APAC</h3>
+        <p class="job-desc">Digital media agency under Omnicom Media Group, specializing in SEM, SEO, social, and display.</p>
+        <p class="label">Scope</p>
+        <p class="scope">Headed the performance media practice and managed delivery operations.</p>
+        <ul><li>Developed full-funnel digital marketing strategies spanning SEO, SEM, and social media.</li><li>Partnered with DSP and SSP product teams to build custom programmatic display solutions.</li><li>Led 7 digital marketers, ensuring flawless media activation and fostering a test-and-learn mindset.</li><li>Improved operational efficiency by establishing a tiered account model and dedicated SLAs.</li></ul>
+        <p class="label">Key achievement</p>
+        <ul><li>Expanded Google’s agency-managed digital media spend by 120% YoY.</li></ul>
+      </div>
+    </article>
+    <article class="job">
+      <div class="job-meta">
+        <span class="chip">10/2014 – 07/2015</span>
+        <span class="job-company">Wavemaker (fka MEC)</span>
+      </div>
+      <div class="job-body">
+        <h3 class="job-role">Senior Performance Marketing Manager, APAC</h3>
+        <p class="job-desc">Full-service media agency within GroupM, focusing on integrated media planning and brand strategy.</p>
+        <p class="label">Scope</p>
+        <p class="scope">Managed performance marketing activity for tier-1 regional accounts.</p>
+        <ul><li>Executed omnichannel digital strategies across paid, organic, and owned media.</li><li>Directed a team of 6 media specialists, coaching their professional development.</li><li>Cultivated relationships with tech and data partners, unlocking alpha trials of new digital products.</li></ul>
+        <p class="label">Key achievement</p>
+        <ul><li>Facilitated 2 agency-wide training sessions, driving double-digit investment growth on digital channels.</li></ul>
+      </div>
+    </article>
+    <div class="early">
+      <p class="early-label">Early career in Paris and London:</p>
+      <div class="early-grid">
+        <div class="early-row"><div><div class="early-company">IG Markets</div><div class="early-role">PPC Manager, Europe</div></div><span class="early-date">11/2011 – 10/2014</span></div>
+        <div class="early-row"><div><div class="early-company">Fortuneo</div><div class="early-role">Digital Marketing Manager, France</div></div><span class="early-date">10/2009 – 06/2011</span></div>
+        <div class="early-row"><div><div class="early-company">Audible</div><div class="early-role">Online Customer Acquisition, France</div></div><span class="early-date">09/2008 – 08/2009</span></div>
+        <div class="early-row"><div><div class="early-company">TUI Group</div><div class="early-role">Digital Marketing Intern, France</div></div><span class="early-date">02/2008 – 07/2008</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-label">Education</h2>
+    <div class="cards">
+      <div class="card edu-card"><div><h3 class="card-title">ESSEC</h3><p class="card-sub">Hotel Management: Distribution, Revenue and Demand Management</p></div><span class="chip">03/2026</span></div>
+      <div class="card edu-card"><div><h3 class="card-title">ESG School of Business</h3><p class="card-sub">Master of Business Administration in Tourism and Hospitality Management</p></div><span class="chip">10/2008</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-label">Entrepreneurship</h2>
+    <div class="side-card">
+      <div class="side-head">
+        <div>
+          <h3 class="card-title">Ahead Gaining</h3>
+          <p class="side-role">Founder &amp; Principal Consultant, <a href="https://aheadgaining.com" target="_blank" rel="noopener">aheadgaining.com</a></p>
+        </div>
+        <span class="chip">04/2026 – Present</span>
+      </div>
+      <p class="side-desc">Consultancy supporting hotel brands drive incremental discoverability and bookings from international and Chinese AI agents.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-label">Volunteering</h2>
+    <div class="side-card">
+      <div class="side-head">
+        <div>
+          <h3 class="card-title">Global Council for Responsible AI</h3>
+          <p class="side-role">Global AI Ambassador (Singapore-Asia)</p>
+        </div>
+        <span class="chip">10/2026 – Present</span>
+      </div>
+      <p class="side-desc">Contributing to the promotion of responsible and human-centric AI, with a particular focus on education and workforce impact.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-label">Certifications</h2>
+    <div class="cards cert-grid">
+      <div class="card cert-card"><h3 class="card-title">Google</h3><p class="card-sub">AI-Powered Performance Ads Certification; AI for Brainstorming and Planning</p><span class="chip">05/2026</span></div>
+      <div class="card cert-card"><h3 class="card-title">Google</h3><p class="card-sub">Google Analytics (GA4)</p><span class="chip">04/2026</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-label">Languages</h2>
+    <div class="cards lang-grid">
+      <div class="card lang-card"><h3 class="card-title">English</h3><p class="card-sub">Full professional proficiency</p></div>
+      <div class="card lang-card"><h3 class="card-title">French</h3><p class="card-sub">Native proficiency</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>
